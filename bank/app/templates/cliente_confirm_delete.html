@@ -1,0 +1,44 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'app/static.css' %}">
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Eliminación</title>
+    <!-- titulo que aparece en la pag -->
+</head>
+<body>
+
+    <h1>Confirmar Eliminación</h1>
+
+    <p>¿Estás seguro de que deseas eliminar al Cliente ID <strong>{{ object.pk }}</strong>?</p>
+    <!-- aqui ya te muestra el ID del cliente -->
+    <p>
+        Esta acción eliminará permanentemente la información de:
+        <ul>
+            <li><strong>Edad:</strong> {{ object.age }}</li>
+            <li><strong>Trabajo:</strong> {{ object.job.name }}</li>
+            <li><strong>Balance:</strong> {{ object.balance }}</li>
+        </ul>
+    </p>
+    <!-- te muestra la info que va a eliminar -->
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <button type="submit">Sí, Eliminar Cliente</button>
+    </form>
+
+    <br>
+    
+    <p>
+        <a href="{% url 'app:detalle_cliente' pk=object.pk %}">Cancelar y Volver</a>
+    </p>
+    
+    <p>
+        <a href="{% url 'app:cliente_list' %}">Volver al listado</a>
+    </p>
+
+</body>
+</html>

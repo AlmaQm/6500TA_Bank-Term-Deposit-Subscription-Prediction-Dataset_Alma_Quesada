@@ -1,0 +1,29 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'app/static.css' %}">
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Clientes</title>
+</head>
+<body>
+    <h1>Listado de Clientes Bancarios</h1>
+    <!-- titulo de la pag -->
+    
+    <ul>
+    <!-- abre lista para los elementos de clientes -->
+        {% for cliente in object_list %}
+        <!-- inicia un bucle que recorre la lista clientes enviada desde la vista-->
+            <li>
+                Cliente ID: {{ cliente.id }} - Edad: {{ cliente.age }} - Trabajo: {{ cliente.job.name }}
+                <!-- por cada cliente muestra el ID, la edad y el trabajo asociado a job.name -->
+            </li>
+        {% empty %}
+            <li>No hay clientes registrados en la base de datos.</li>
+            <!-- si la lista clientes está vacia, muestra un mensaje alternativo -->
+        {% endfor %}
+        <!-- cierra el bucle -->
+    </ul>
+</body>
+</html>

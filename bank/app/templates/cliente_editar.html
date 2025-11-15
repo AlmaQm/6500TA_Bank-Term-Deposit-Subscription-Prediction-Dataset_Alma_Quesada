@@ -1,0 +1,45 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'app/static.css' %}">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% if form.instance.pk %}
+        <!-- comprueba si el form está asociado a un obj (cliente) ya existente) -->
+        <!-- en este caso dará TRUE porque ya detecta un obj (cliente) y podremos editarlo -->
+        <!-- si es TRUE (hay PK) sabe que está editando -->
+        <!-- .pk sirve para saber si el form tiene ya un obj guardado o crear uno nuevo -->
+            Editar Cliente (ID: {{ form.instance.pk }})
+            <!-- muestra el titulo de la edición -->
+        {%else %}
+            Crear Nuevo Cliente
+            <!-- muestra el titulo para crear cliente -->
+        {% endif %}
+        <!-- cierra la condición -->
+    </title>
+</head>
+<body>
+    <h1>
+        {% if form.instance.pk %}
+            Editar Datos del Cliente
+        {% else %}
+            Crear Nuevo Cliente
+        {% endif %}
+    </h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        <!-- seguridad para que no hack los datos del form -->
+        {{ form.as_p}}
+        <!-- muestra el form en formato <p> -->
+            <button type="submit">Guardar Cambios</button>
+    </form>
+
+    <p><a href="{% url 'app:cliente_list' %}">Cancelar y Volver al listado</a></p>
+    <!-- crea un link para volver a la lista de clientes -->
+
+</body>
+</html>

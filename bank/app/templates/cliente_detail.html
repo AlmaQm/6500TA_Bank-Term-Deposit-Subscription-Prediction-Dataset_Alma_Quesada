@@ -1,0 +1,45 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'app/static.css' %}">
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de Cliente ID: {{ object.pk }}</title>
+    <!-- ha encontrado PK por tanto muestra el obj -->
+</head>
+<body>
+    <h1>Detalles del Cliente Bancario</h1>
+
+    <h2>Cliente: {{ object.pk }}</h2>
+    <!-- muestra el ID de cliente -->
+    
+    <ul>
+        <li><strong>Edad:</strong> {{ object.age }}</li>
+        <li><strong>Balance:</strong> {{ object.balance }}</li>
+        <li><strong>Trabajo:</strong> {{ object.job.name }}</li>
+        <li><strong>Estado Civil:</strong> {{ object.marital.status }}</li>
+        <li><strong>Educación:</strong> {{ object.education.level }}</li>
+        <li><strong>Ha tenido un préstamo:</strong> {{ object.loan }}</li> 
+        <li><strong>Resultado de Campaña Anterior:</strong> {{ object.poutcome.result|default:"N/A" }}</li>
+        <!-- todas las opciones que aparecen sobre un cliente -->
+
+        <li><strong>Días desde último contacto:</strong> {{ object.pdays }}</li>
+        <li><strong>Se suscribió al Depósito (y):</strong> {{ object.y }}</li>
+    </ul>
+
+    <hr>
+    
+    <p>
+        <a href="{% url 'app:editar_cliente' pk=object.pk %}">Editar Cliente</a> |
+        <a href="{% url 'app:borrar_cliente' pk=object.pk %}">Eliminar Cliente</a>
+    </p>
+    <!-- crea un link directamente para la pag de editar o eliminar -->
+    
+    <p>
+        <a href="{% url 'app:cliente_list' %}">Volver al listado</a>
+    </p>
+    <!-- crea un link para volver al ClienteListView-->
+
+</body>
+</html>
